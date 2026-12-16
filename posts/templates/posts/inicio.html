@@ -1,0 +1,24 @@
+{% extends 'posts/base.html' %}
+
+{% block titulo %}Inicio | Blog de Lucas Cook{% endblock %}
+
+{% block content %}
+<section class="bienvenida">
+    <h1>Blog de Lucas Cook</h1>
+    <p class="subtitulo">Automatización, backend e inteligencia artificial</p>
+    <p>
+        ¡Bienvenido! En este blog comparto lo que voy aprendiendo sobre automatización con n8n,
+        contenedores con Docker, chatbots con Botpress y programación en Python.
+    </p>
+</section>
+
+<section class="seccion">
+    <h2>Sobre el proyecto</h2>
+    <p>
+        Este blog empezó como un programa de consola en Python: primero con listas y diccionarios,
+        después con funciones, módulos y clases. Ahora es un sitio web hecho con Django, y en los
+        próximos módulos va a sumar base de datos y formularios.
+    </p>
+    <a class="boton" href="{% url 'posts:lista_posts' %}">Ver los posts</a>
+</section>
+{% endblock %}

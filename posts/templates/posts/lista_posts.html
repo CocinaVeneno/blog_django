@@ -1,0 +1,22 @@
+{% extends 'posts/base.html' %}
+
+{% block titulo %}Posts | Blog de Lucas Cook{% endblock %}
+
+{% block content %}
+<h1>Posts</h1>
+
+{% for post in posts %}
+<article class="post">
+    <h2>{{ post.titulo }}</h2>
+    <p class="post-datos">Por {{ post.autor }} · <span class="estado">{{ post.estado }}</span></p>
+    <p>{{ post.contenido }}</p>
+    <p>
+        {% for tag in post.tags %}
+        <span class="tag">{{ tag }}</span>
+        {% endfor %}
+    </p>
+</article>
+{% empty %}
+<p>Todavía no hay posts.</p>
+{% endfor %}
+{% endblock %}
