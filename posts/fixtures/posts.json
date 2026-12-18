@@ -1,0 +1,57 @@
+[
+{
+  "model": "posts.post",
+  "pk": 1,
+  "fields": {
+    "titulo": "Workflows con n8n y Webhooks",
+    "contenido": "Cómo recibir datos con un Webhook y procesarlos paso a paso en un workflow de n8n.",
+    "autor": "Lucas Cook",
+    "fecha_creacion": "2026-12-18T12:20:47.365Z",
+    "estado": "publicado"
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 2,
+  "fields": {
+    "titulo": "Contenedorización de microservicios con Docker",
+    "contenido": "Cómo empaquetar cada microservicio en su propio contenedor y desplegarlo en un VPS.",
+    "autor": "Lucas Cook",
+    "fecha_creacion": "2026-12-18T12:20:59.239Z",
+    "estado": "borrador"
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 3,
+  "fields": {
+    "titulo": "Creación de Chatbots avanzados con Botpress",
+    "contenido": "Cómo diseñar flujos de conversación en Botpress y sumarles lógica con JavaScript.",
+    "autor": "Lucas Cook",
+    "fecha_creacion": "2026-12-18T12:21:09.274Z",
+    "estado": "archivado"
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 4,
+  "fields": {
+    "titulo": "Automatizando tareas repetitivas con Python",
+    "contenido": "Scripts simples en Python para renombrar archivos, leer datos y ahorrar tiempo todos los días.",
+    "autor": "Lucas Cook",
+    "fecha_creacion": "2026-12-18T12:21:24.485Z",
+    "estado": "publicado"
+  }
+},
+{
+  "model": "posts.post",
+  "pk": 5,
+  "fields": {
+    "titulo": "Agentes de IA conectados a n8n",
+    "contenido": "Cómo sumar un modelo de IA a un workflow para que responda mensajes y tome decisiones.",
+    "autor": "Lucas Cook",
+    "fecha_creacion": "2026-12-18T12:21:32.295Z",
+    "estado": "publicado"
+  }
+}
+]

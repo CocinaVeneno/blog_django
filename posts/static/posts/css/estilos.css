@@ -126,6 +126,28 @@ h2 {
     font-size: 0.85rem;
 }
 
+/* Últimos posts en la página de inicio */
+.post-resumen {
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.post-resumen:last-of-type {
+    border-bottom: none;
+    margin-bottom: 15px;
+}
+
+.post-resumen h3 {
+    color: #1f2937;
+    margin: 0 0 4px;
+}
+
+/* Mensaje cuando no hay posts */
+.aviso {
+    color: #6b7280;
+    font-style: italic;
+}
+
 /* Pie de página */
 .pie {
     text-align: center;

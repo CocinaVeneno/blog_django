@@ -1,6 +1,6 @@
-# Blog Django - Checkpoint 8
+# Blog Django - Checkpoint 9
 
-Blog web desarrollado con Django. En este checkpoint el sitio ya tiene páginas HTML con herencia de templates, menú de navegación y estilos CSS.
+Blog web desarrollado con Django. En este checkpoint los posts se guardan en una base de datos SQLite, se administran desde el panel de Django y se muestran en el sitio con el ORM.
 
 Repositorio: `blog_django`
 
@@ -17,22 +17,35 @@ python --version
 
 ## Descripción
 
-Es el blog que venía haciendo por consola en los módulos anteriores, ahora como sitio web. Por ahora tiene tres páginas:
+El sitio tiene tres páginas:
 
-| Página | Ruta | Template |
+| Página | Ruta | Qué muestra |
 |---|---|---|
-| Inicio | `/` | `posts/inicio.html` |
-| Posts | `/posts/` | `posts/lista_posts.html` |
-| Acerca de | `/acerca/` | `posts/acerca.html` |
+| Inicio | `/` | Bienvenida y los 3 últimos posts publicados |
+| Posts | `/posts/` | Todos los posts publicados, del más nuevo al más viejo |
+| Acerca de | `/acerca/` | Información sobre el autor y el objetivo del blog |
 
-Cómo funciona cada página (Ruta -> Vista -> Template -> Estático):
+### Modelo `Post`
 
-1. `blog_project/urls.py` conecta las rutas de la app con `include("posts.urls")`.
-2. `posts/urls.py` define un `path()` para cada página.
-3. Cada view de `posts/views.py` devuelve su template con `render()`.
-4. Todos los templates extienden de `posts/base.html`, que tiene el menú y carga el CSS con `{% load static %}` y `{% static 'posts/css/estilos.css' %}`.
+Está en `posts/models.py`:
 
-Los posts de la página "Posts" son los mismos del blog de consola y por ahora están en una lista dentro de `views.py`. Más adelante van a salir de la base de datos.
+| Campo | Tipo | Detalle |
+|---|---|---|
+| `titulo` | `CharField` | Máximo 200 caracteres |
+| `contenido` | `TextField` | Texto del post |
+| `autor` | `CharField` | Por defecto "Lucas Cook" |
+| `fecha_creacion` | `DateTimeField` | `auto_now_add=True`: se completa sola al crear el post |
+| `estado` | `CharField` con `choices` | Borrador, Publicado o Archivado |
+
+El método `__str__` devuelve el título, así cada post se ve por su nombre en el admin.
+
+Las views consultan la base con el ORM, sin escribir SQL:
+
+```python
+Post.objects.filter(estado="publicado").order_by("-fecha_creacion")
+```
+
+Por eso en el sitio solo aparecen los posts con estado **Publicado**. Los borradores y los archivados se ven únicamente en el admin.
 
 ## Instalación
 
@@ -74,11 +87,36 @@ Instalar las dependencias:
 pip install -r requirements.txt
 ```
 
-Aplicar las migraciones iniciales de Django (crea la base de datos local `db.sqlite3`):
+Crear la base de datos y sus tablas (genera `db.sqlite3` en la raíz del proyecto):
 
 ```bash
 python manage.py migrate
 ```
+
+(Opcional) Cargar los posts de ejemplo que están en `posts/fixtures/posts.json`:
+
+```bash
+python manage.py loaddata posts
+```
+
+## Panel de administración
+
+1. Crear un superusuario (pide nombre de usuario, email y contraseña):
+
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+2. Levantar el servidor:
+
+   ```bash
+   python manage.py runserver
+   ```
+
+3. Entrar a http://127.0.0.1:8000/admin/ con ese usuario.
+4. En la sección **Posts** se pueden crear, editar y borrar publicaciones. La lista muestra título, autor, estado y fecha de creación, y tiene filtros por estado y autor y un buscador.
+
+`db.sqlite3` no se sube al repositorio (está en `.gitignore`). Cada persona crea su base local con `migrate`.
 
 ## Ejecutar el servidor
 
@@ -86,13 +124,22 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Abrir en el navegador:
-
 - Inicio: http://127.0.0.1:8000/
 - Posts: http://127.0.0.1:8000/posts/
 - Acerca de: http://127.0.0.1:8000/acerca/
+- Admin: http://127.0.0.1:8000/admin/
 
 Para detener el servidor: `Ctrl + C`.
+
+## Actualizar los posts de ejemplo
+
+Si cargás posts nuevos desde el admin y querés guardarlos en `posts/fixtures/posts.json`:
+
+```bash
+python -X utf8 manage.py dumpdata posts --indent 2 -o posts/fixtures/posts.json
+```
+
+El `-X utf8` hace que el archivo se guarde en UTF-8 también en Windows, así las tildes no se rompen.
 
 ## Estructura
 
@@ -107,24 +154,29 @@ blog_django/
 │   ├── urls.py
 │   └── ...
 └── posts/
+    ├── admin.py          # Registro de Post y clase PostAdmin
+    ├── models.py         # Modelo Post
     ├── urls.py
-    ├── views.py
+    ├── views.py          # Consultas con el ORM
+    ├── migrations/
+    │   └── 0001_initial.py
+    ├── fixtures/
+    │   └── posts.json    # Posts de ejemplo
     ├── templates/
     │   └── posts/
     │       ├── base.html
     │       ├── inicio.html
     │       ├── lista_posts.html
     │       └── acerca.html
-    ├── static/
-    │   └── posts/
-    │       └── css/
-    │           └── estilos.css
-    └── ...
+    └── static/
+        └── posts/
+            └── css/
+                └── estilos.css
 ```
 
 ## Aplicaciones
 
-- `posts`: aplicación principal del blog. Tiene las rutas, las views, los templates y el CSS del sitio.
+- `posts`: aplicación principal del blog. Tiene el modelo `Post`, el admin, las rutas, las views, los templates y el CSS.
 
 ## Autor
 

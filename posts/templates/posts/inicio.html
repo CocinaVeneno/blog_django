@@ -13,12 +13,25 @@
 </section>
 
 <section class="seccion">
+    <h2>Últimos posts</h2>
+    {% for post in posts %}
+    <div class="post-resumen">
+        <h3>{{ post.titulo }}</h3>
+        <p class="post-datos">{{ post.fecha_creacion|date:"d/m/Y" }} · {{ post.autor }}</p>
+        <p>{{ post.contenido|truncatewords:25 }}</p>
+    </div>
+    {% empty %}
+    <p class="aviso">Todavía no hay posts publicados.</p>
+    {% endfor %}
+    <a class="boton" href="{% url 'posts:lista_posts' %}">Ver todos los posts</a>
+</section>
+
+<section class="seccion">
     <h2>Sobre el proyecto</h2>
     <p>
         Este blog empezó como un programa de consola en Python: primero con listas y diccionarios,
-        después con funciones, módulos y clases. Ahora es un sitio web hecho con Django, y en los
-        próximos módulos va a sumar base de datos y formularios.
+        después con funciones, módulos y clases. Ahora es un sitio web hecho con Django y los posts
+        se guardan en una base de datos que se administra desde el panel de Django.
     </p>
-    <a class="boton" href="{% url 'posts:lista_posts' %}">Ver los posts</a>
 </section>
 {% endblock %}
